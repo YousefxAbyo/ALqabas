@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Al-Qabas Private School for Boys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#084a82; --muted:#3f6483; --blue:#084a82;
+  --night:#084a82; --on-night:#ffffff; --flame:#f8b727; --flame-deep:#8a5a00; --line:#d3dfe9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{height:100%;background:#fff;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.85}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"El Messiri","Tajawal",sans-serif;color:var(--blue);line-height:1.25;margin:0}
+
+.topbar{border-bottom:1px solid var(--line)}
+.lang{margin-inline-start:auto;font:inherit;font-weight:700;cursor:pointer;background:var(--bg);color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:6px 18px}
+.lang:hover{background:var(--flame);border-color:var(--flame)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.soc{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.soc:hover{background:var(--flame);border-color:var(--flame)}
+.soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.en{font-family:"El Messiri","Tajawal",sans-serif;font-size:clamp(26px,6vw,38px);font-weight:700;color:var(--blue);margin-inline-start:8px;line-height:1.2}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:"El Messiri",sans-serif;color:var(--blue);font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{background:var(--bg);color:var(--ink);padding:72px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(64px,13vw,132px);font-weight:700;letter-spacing:0}
+.hero p{max-width:30em;font-size:21px;color:var(--muted);margin:16px 0 28px}
+.btn{display:inline-block;background:var(--flame);color:#084a82;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px}
+.btn:hover{background:#ffc84d}
+.logo-card{background:#fff;border-radius:28px;padding:14px;max-width:280px;justify-self:center;box-shadow:0 0 0 6px rgba(248,183,39,.9)}
+.logo-card img{display:block;width:100%;height:auto;border-radius:16px}
+.brand img{width:44px;height:44px;border-radius:8px;background:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+section{padding:72px 0}
+section h2{font-size:clamp(30px,5vw,42px);margin-bottom:12px}
+.lead{max-width:36em;color:var(--muted);margin:0 0 36px}
+
+.stages{display:grid;grid-template-columns:repeat(2,1fr);border-top:3px solid var(--flame)}
+.stage{padding:24px 0 8px;padding-inline-end:24px}
+.stage+.stage{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.stage h3{font-size:26px;margin-bottom:4px}
+.stage p{color:var(--muted);margin:8px 0}
+
+.alt{border-block:1px solid var(--line)}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin:0;padding:0;list-style:none}
+.points li{padding:16px 0;border-bottom:1px solid var(--line)}
+.points b{display:block;color:var(--blue);font-family:"El Messiri",sans-serif;font-size:22px}
+.points span{color:var(--muted)}
+
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0}
+.contact dt{font-weight:700}
+.contact dd{margin:0;color:var(--muted)}
+
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.news-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.news-item h3{font-size:22px}
+.news-item time{font-size:14px;color:var(--muted)}
+.news-item p{margin:6px 0 0;white-space:pre-line}
+.news-item button,.admin button{font:inherit;cursor:pointer}
+.del{background:none;border:0;color:#a33;padding:4px 0}
+.admin{border:2px dashed var(--flame);padding:18px;margin-bottom:24px;display:grid;gap:10px}
+.admin input,.admin textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--blue);border-radius:8px;padding:10px;width:100%}
+.admin button{justify-self:start;background:var(--flame);color:var(--blue);border:0;border-radius:999px;padding:10px 24px;font-weight:700}
+.admin button:disabled{opacity:.5}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-family:"El Messiri","Tajawal",sans-serif;font-size:21px;color:var(--blue);font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.hero .wrap>div:first-child{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .wrap>div:first-child{animation:none}}
+footer{border-top:3px solid var(--flame);color:var(--muted);padding:28px 0;font-size:15px}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .logo-card{max-width:170px;order:-1;justify-self:start}
+  .stages{grid-template-columns:1fr}
+  .stage,.stage+.stage{padding:20px 0;border-inline-start:0;border-top:1px solid var(--line)}
+  .points{grid-template-columns:1fr}
+  nav{gap:14px;font-size:16px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="soc" href="https://t.me/+07gb7llqpZViMjM0" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 10.8l5.3 2 2 6.2 3-3.4 5 3.9z"/><path d="M7.8 12.8 21.5 3.5 10.2 15"/></svg>
+    </a>
+    <a class="soc" href="https://www.instagram.com/school_qabas/?hl=ar" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
+    </a>
+    <span class="en" dir="ltr">ALqabas school</span>
+    <button class="lang" id="langBtn" type="button" lang="ar">العربية</button>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Al-Qabas">
+      <img src="logo.jpg" alt="Al-Qabas Private School logo">
+      <span><x-t data-ar="القبس الأهلية" data-en="Al-Qabas Private School">Al-Qabas Private School</x-t></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#stages"><x-t data-ar="المراحل" data-en="Stages">Stages</x-t></a>
+      <a href="#why"><x-t data-ar="لماذا القبس" data-en="Why Al-Qabas">Why Al-Qabas</x-t></a>
+      <a href="#news"><x-t data-ar="الأخبار" data-en="News">News</x-t></a>
+      <a href="#contact"><x-t data-ar="تواصل معنا" data-en="Contact us">Contact us</x-t></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1><x-t data-ar="القبس" data-en="Al-Qabas">Al-Qabas</x-t></h1>
+        <p><x-t data-ar="مدرسة القبس الأهلية للبنين، للمرحلتين المتوسطة والثانوية. نُشعل الفضول عند كل طالب ونبقيه مضيئًا طوال رحلته." data-en="Al-Qabas Private School for boys, for the middle and secondary stages. We spark every student's curiosity and keep it lit throughout the journey.">Al-Qabas Private School for boys, for the middle and secondary stages. We spark every student's curiosity and keep it lit throughout the journey.</x-t></p>
+        <a class="btn" href="#contact"><x-t data-ar="سجّل اهتمامك بالتقديم" data-en="Register your interest in applying">Register your interest in applying</x-t></a>
+      </div>
+      <div class="logo-card"><img src="logo.jpg" alt="Al-Qabas Private School logo"></div>
+    </div>
+  </div>
+
+  <section id="stages">
+    <div class="wrap">
+      <h2><x-t data-ar="المراحل الدراسية" data-en="Academic stages">Academic stages</x-t></h2>
+      <p class="lead"><x-t data-ar="مرحلتان متصلتان، الثانية تبني على الأولى." data-en="Two connected stages, each building on the last.">Two connected stages, each building on the last.</x-t></p>
+      <div class="stages">
+        <div
